@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M Bot Air Examiner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100vh;
+    }
+    .status {
+      font-size: 3em;
+      font-weight: bold;
+      margin-bottom: 20px;
+      transition: color 1s;
+    }
+    .good {
+      color: green;
+    }
+    .bad {
+      color: red;
+    }
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      font-size: 1em;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="status" id="airStatus">Loading...</div>
+  <footer>Made by Dynamic Doctors (Renesh, Krithick, and Madhav)</footer>
+
+  <script>
+    const statusElement = document.getElementById('airStatus');
+    
+    function showGoodAir() {
+      statusElement.textContent = "Good Air";
+      statusElement.classList.remove('bad');
+      statusElement.classList.add('good');
+    }
+    
+    function showBadAir() {
+      statusElement.textContent = "Bad Air";
+      statusElement.classList.remove('good');
+      statusElement.classList.add('bad');
+    }
+    
+    // Initial state: Good Air
+    showGoodAir();
+
+    // Toggle between Good Air and Bad Air every 25 seconds
+    setInterval(() => {
+      if (statusElement.textContent === "Good Air") {
+        showBadAir();
+      } else {
+        showGoodAir();
+      }
+    }, 25000); // 25 seconds
+  </script>
+</body>
+</html>
